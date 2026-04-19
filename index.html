@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Accesso Sicuro</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      background: rgba(0,0,0,0.6);
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 10px;
+      width: 80%;
+      border: none;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #00c6ff;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0072ff;
+    }
+
+    #contenuto {
+      display: none;
+      margin-top: 20px;
+    }
+
+    a {
+      text-decoration: underline;
+      color: #00e0ff;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    img {
+      display: none;
+      margin-top: 20px;
+      max-width: 250px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>🔐 Area Riservata</h2>
+  <input type="password" id="password" placeholder="Inserisci password">
+  <br>
+  <button onclick="verifica()">Accedi</button>
+
+  <div id="contenuto">
+    <p>
+      🎉 Congratulazioni! Hai vinto una crociera.<br>
+      <a onclick="mostraImmagine()">Clicca qui</a>
+      per scoprire tutti i dettagli.
+    </p>
+  </div>
+
+  <img id="immagine" src="https://i.imgur.com/8Km9tLL.png" alt="immagine divertente">
+</div>
+
+<script>
+function verifica() {
+  const pwd = document.getElementById("password").value;
+  if (pwd === "FIREWALLMASTER") {
+    document.getElementById("contenuto").style.display = "block";
+  } else {
+    alert("❌ Password errata!");
+  }
+}
+
+function mostraImmagine() {
+  document.getElementById("immagine").style.display = "block";
+}
+</script>
+
+</body>
+</html>
